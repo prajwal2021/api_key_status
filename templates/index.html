@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API Key Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <header class="header">
+      <h1>API Key Checker</h1>
+      <p class="sub">Paste keys, run a live hello probe, and keep a local history (stored in this browser only).</p>
+    </header>
+
+    <main class="main">
+      <section class="panel input-panel">
+        <label for="keys-input">Keys <span class="hint">one per line</span></label>
+        <textarea id="keys-input" rows="8" placeholder="sk-...&#10;AIza...&#10;gsk_..."></textarea>
+        <div class="row">
+          <button type="button" id="btn-check" class="btn primary">Check</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="panel output-panel">
+        <h2>Latest run</h2>
+        <pre id="output" class="output empty">Run a check to see request/response details here.</pre>
+      </section>
+    </main>
+
+    <aside class="history-aside">
+      <div class="history-head">
+        <h2>History</h2>
+        <button type="button" id="btn-clear-history" class="btn ghost small">Clear history</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </aside>
+  </div>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
